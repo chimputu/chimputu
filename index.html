@@ -133,6 +133,44 @@
         .project-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
         .project-links span { font-size: 15px; }
 
+        .achievements-section { padding: 100px 0 108px; background: var(--paper); }
+        .achievement-group + .achievement-group { margin-top: 68px; }
+        .group-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+        .group-heading h3 { margin: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.06em; }
+        .group-note { max-width: 390px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+        .credential-card { position: relative; display: flex; min-height: 148px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 19px; border: 1px solid rgb(25 36 31 / 9%); border-radius: 15px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+        .credential-card::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: #a6c981; content: ""; transform: scaleY(.35); transform-origin: bottom; transition: transform .2s ease; }
+        .credential-card:hover { transform: translateY(-3px); border-color: rgb(25 36 31 / 16%); box-shadow: 0 13px 30px rgb(25 36 31 / 7%); }
+        .credential-card:hover::before { transform: scaleY(1); }
+        .credential-provider { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #51705c; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+        .credential-mark { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #edf2e7; color: var(--forest); font-family: var(--font); font-size: 10px; font-weight: 800; letter-spacing: -.05em; }
+        .credential-title { margin: 19px 0 0; font-size: 15px; font-weight: 800; line-height: 1.45; letter-spacing: -.035em; }
+        .evidence-note { display: flex; align-items: flex-start; gap: 10px; margin: 17px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+        .evidence-note span { color: #51705c; font-size: 15px; }
+        .competition-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 16px; }
+        .competition-card { position: relative; min-height: 284px; overflow: hidden; padding: 27px; border: 1px solid rgb(25 36 31 / 9%); border-radius: 18px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease; }
+        .competition-card:hover { transform: translateY(-3px); box-shadow: 0 17px 38px rgb(25 36 31 / 8%); }
+        .competition-card--featured { display: flex; flex-direction: column; justify-content: space-between; border-color: var(--forest); background: var(--forest); color: var(--white); }
+        .competition-card--featured::after { position: absolute; right: -94px; bottom: -175px; width: 340px; aspect-ratio: 1; border: 1px solid rgb(185 243 107 / 19%); border-radius: 50%; content: ""; box-shadow: 0 0 0 38px rgb(185 243 107 / 4%), 0 0 0 76px rgb(185 243 107 / 4%); pointer-events: none; }
+        .competition-topline { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+        .competition-name { max-width: 360px; margin: 0; font-size: 14px; font-weight: 800; line-height: 1.5; letter-spacing: -.025em; }
+        .competition-year { display: block; margin-top: 3px; color: rgb(255 254 250 / 60%); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+        .achievement-badge { flex: 0 0 auto; padding: 8px 10px; border-radius: 999px; background: var(--green); color: var(--forest); font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; }
+        .competition-project { position: relative; z-index: 1; margin: 31px 0 5px; font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.05; letter-spacing: -.065em; }
+        .competition-subtitle { position: relative; z-index: 1; max-width: 420px; margin: 0; color: rgb(255 254 250 / 70%); font-size: 12px; line-height: 1.75; }
+        .competition-details { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px 24px; margin-top: 25px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 17%); }
+        .competition-detail { display: grid; gap: 4px; }
+        .competition-detail span:first-child { color: rgb(255 254 250 / 55%); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+        .competition-detail span:last-child { font-size: 11px; font-weight: 700; }
+        .competition-card--project { display: flex; flex-direction: column; justify-content: space-between; background: #e8ede4; }
+        .competition-card--project .competition-name { max-width: 330px; }
+        .competition-card--project .competition-year { color: var(--muted); }
+        .project-focus-label { display: block; margin: 25px 0 10px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+        .focus-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+        .focus-chips span { padding: 7px 10px; border: 1px solid rgb(25 36 31 / 13%); border-radius: 999px; color: var(--forest); font-size: 10px; font-weight: 700; }
+        .competition-project-name { margin: 12px 0 0; font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.05em; }
+        .competition-project-caption { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
         .contact-section { padding: 0 0 100px; background: #e9eee5; }
         .contact-panel { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 30px; overflow: hidden; padding: 54px; border-radius: 22px; background: var(--forest); color: var(--white); }
         .contact-panel::after { position: absolute; top: -150px; right: 220px; width: 400px; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; content: ""; box-shadow: 0 0 0 50px rgb(255 255 255 / 3%), 0 0 0 100px rgb(255 255 255 / 3%); }
@@ -153,6 +191,8 @@
             .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 42px; }
             .intro-card { padding: 18px; }
             .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .competition-grid { grid-template-columns: 1fr; }
             .section { padding: 80px 0; }
             .about-grid { gap: 40px; }
             .contact-panel { padding: 40px; }
@@ -183,6 +223,14 @@
             .projects-section { padding: 72px 0; }
             .project-grid { grid-template-columns: 1fr; gap: 14px; }
             .project-art { min-height: 185px; }
+            .achievements-section { padding: 72px 0; }
+            .achievement-group + .achievement-group { margin-top: 49px; }
+            .group-heading { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+            .credential-grid { grid-template-columns: 1fr; gap: 10px; }
+            .credential-card { min-height: 120px; padding: 16px; }
+            .competition-card { min-height: 0; padding: 22px; }
+            .competition-card--featured { min-height: 300px; }
+            .competition-project { font-size: 34px; }
             .contact-section { padding-bottom: 72px; }
             .contact-panel { align-items: flex-start; flex-direction: column; padding: 31px 25px; }
             .contact-panel::after { top: -120px; right: -120px; }
@@ -211,6 +259,7 @@
             <ul class="nav-links" id="primaryNav">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
                 <li><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></li>
             </ul>
         </nav>
@@ -227,7 +276,7 @@
                         <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
                         <a class="button button-quiet" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="hero-note"><span aria-hidden="true">✳</span> Open to internships &amp; collaborations</div>
+                    <div class="hero-note"><span aria-hidden="true">✳</span> Open to opportunities &amp; collaborations</div>
                 </div>
                 <aside class="intro-card" aria-label="About Kafiswe">
                     <div class="card-topline"><span>Independent mind</span><span>Est. Zambia</span></div>
@@ -298,10 +347,106 @@
             </div>
         </section>
 
+        <section class="achievements-section" id="achievements">
+            <div class="wrap">
+                <div class="section-heading">
+                    <div><span class="section-kicker">03 / Professional development</span><h2 class="section-title">Certifications, Hackathons &amp; Competitions</h2></div>
+                    <p class="section-intro">Credentials and practical work across cybersecurity, data, AI and innovation. No dates or verification details are shown until the official records are available.</p>
+                </div>
+
+                <div class="achievement-group" id="certifications">
+                    <div class="group-heading">
+                        <h3>Certifications</h3>
+                        <p class="group-note">Provider and certificate titles are listed as provided. Certificate images and official verification links can be added when available.</p>
+                    </div>
+                    <div class="credential-grid">
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Cisco</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Introduction to Cybersecurity</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Google</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Foundations of Cybersecurity</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Google</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Cybersecurity Professional Certificate</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Cisco</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Data Analysis Essentials</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Generative AI</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Responsible AI</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">AI Search</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Absa ReadyForWork</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Introduction to Data Science and AI</h4>
+                        </article>
+                        <article class="credential-card">
+                            <div class="credential-provider"><span>Anthropic</span><span class="credential-mark" aria-hidden="true">✳</span></div>
+                            <h4 class="credential-title">Claude 101</h4>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="achievement-group" id="competitions">
+                    <div class="group-heading">
+                        <h3>Hackathons &amp; competitions</h3>
+                        <p class="group-note">Practical problem-solving, collaborative innovation and applied data work.</p>
+                    </div>
+                    <div class="competition-grid">
+                        <article class="competition-card competition-card--featured">
+                            <div class="competition-topline">
+                                <div>
+                                    <h4 class="competition-name">ZRA–Zamtel Innovations Challenge</h4>
+                                    <span class="competition-year">2026</span>
+                                </div>
+                                <span class="achievement-badge">Third Place</span>
+                            </div>
+                            <div>
+                                <h5 class="competition-project">Thandi</h5>
+                                <p class="competition-subtitle">Tax Help Desk and Business Digital Intelligence</p>
+                                <div class="competition-details">
+                                    <div class="competition-detail"><span>Team</span><span>ServiceSync Innovators</span></div>
+                                    <div class="competition-detail"><span>Institution</span><span>Mulungushi University</span></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="competition-card competition-card--project">
+                            <div>
+                                <div class="competition-topline">
+                                    <div>
+                                        <h4 class="competition-name">HACK4DEV Building-Age Prediction Hackathon</h4>
+                                        <span class="competition-year">Project showcase</span>
+                                    </div>
+                                </div>
+                                <h5 class="competition-project-name">Cross-City Building-Age Prediction: Madrid to Amsterdam</h5>
+                                <p class="competition-project-caption">Exploring how satellite data and machine learning can estimate building age across cities.</p>
+                                <span class="project-focus-label">Project focus</span>
+                                <div class="focus-chips"><span>Satellite data</span><span>Machine learning</span><span>Random Forest</span></div>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="evidence-note"><span aria-hidden="true">↗</span> Official photos, badges and result links can be added as they become available.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="contact-section" id="contact">
             <div class="wrap">
                 <div class="contact-panel">
-                    <div><span class="section-kicker">03 / Get in touch</span><h2>Have a good problem to solve?</h2><p>I’m open to internship opportunities, mentorship and thoughtful collaborations. Let’s connect.</p></div>
+                    <div><span class="section-kicker">04 / Get in touch</span><h2>Have a good problem to solve?</h2><p>I’m open to professional opportunities, mentorship and thoughtful collaborations. Let’s connect.</p></div>
                     <a class="button" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
