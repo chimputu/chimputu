@@ -240,9 +240,146 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
+        .scroll-progress { position: fixed; z-index: 50; inset: 0 0 auto 0; height: 3px; background: var(--forest); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+        .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; padding: 0; list-style: none; }
+        .stack li { padding: 4px 10px; border: 1px solid rgb(25 36 31 / 14%); border-radius: 999px; font-size: 11px; font-weight: 700; color: #3f5648; }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            .tilt, .tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .15s ease-out, box-shadow .2s ease; }
+            .intro-card.tilt, .intro-card.tilt:hover { transform: perspective(900px) rotate(2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; }
+            .intro-card.tilt > * { transform: translateZ(28px); }
+            .intro-card.tilt .monogram { transform: translateZ(55px); }
+            .tilt .art-window { translate: var(--mx, 0px) var(--my, 0px); transition: translate .15s ease-out; box-shadow: 0 22px 40px rgb(25 36 31 / 18%); }
+        }
+        .hero { position: relative; isolation: isolate; }
+        .obj { position: absolute; z-index: 2; pointer-events: none; perspective: 700px; width: var(--s); height: var(--s); }
+        .obj-a { --s: 74px; right: 1%; bottom: 7%; }
+        .obj-b { --s: 34px; left: 47%; top: 8%; }
+        .obj-c { --s: 22px; left: 43%; bottom: 9%; }
+        .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(38deg); }
+        .cube span { position: absolute; inset: 0; display: grid; place-items: center; border: 1.5px solid #173d32; background: rgb(185 244 108 / 82%); color: #173d32; font: 800 13px/1 system-ui, sans-serif; }
+        .obj-b .cube span, .obj-c .cube span { background: rgb(23 61 50 / 14%); }
+        .cube span:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+        .cube span:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+        .cube span:nth-child(3) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+        .cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+        .cube span:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+        .cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+        .orbit { --s: 150px; right: -20px; top: 4%; z-index: -1; transform-style: preserve-3d; }
+        .orbit i { position: absolute; inset: 0; border: 1.5px solid rgb(23 61 50 / 30%); border-radius: 50%; transform: rotateX(70deg); }
+        .orbit i:nth-child(2) { transform: rotateY(70deg); }
+        .orbit i:nth-child(3) { transform: rotateX(55deg) rotateY(50deg); }
+        @media (max-width: 800px) { .obj-a { --s: 48px; right: 6%; bottom: 2%; } .obj-b, .orbit { display: none; } .obj-c { left: auto; right: 8%; bottom: auto; top: 3%; } }
+        @media (prefers-reduced-motion: no-preference) {
+            .cube { animation: spin 16s linear infinite; }
+            .obj-b .cube { animation-duration: 11s; animation-direction: reverse; }
+            .obj { animation: bob 6s ease-in-out infinite alternate; }
+            .obj-b { animation-delay: -2s; } .obj-c { animation-delay: -4s; }
+            .orbit i { animation: orbit 14s linear infinite; }
+            .orbit i:nth-child(2) { animation-duration: 18s; } .orbit i:nth-child(3) { animation-duration: 22s; }
+        }
+        @keyframes spin { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+        @keyframes bob { from { translate: 0 -8px; } to { translate: 0 10px; } }
+        @keyframes orbit { from { rotate: 0deg; } to { rotate: 360deg; } }
+        #intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #21533f, #0e231c 75%); transition: opacity .5s ease; }
+        #intro svg { width: min(96vw, 900px); max-height: 90vh; overflow: visible; font-family: system-ui, sans-serif; }
+        #skip { position: absolute; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); padding: 10px 18px; border: 1px solid #ffffff66; border-radius: 999px; background: none; color: #fff; cursor: pointer; }
     </style>
 </head>
 <body>
+    <div id="intro">
+        <svg viewBox="0 0 400 300" role="img" aria-label="A striker scores in the top corner, then the name Chimputu Kafiswe Jr appears">
+            <g id="pitch">
+                <path d="M0 242H400" stroke="#b9f46c" stroke-opacity=".5" stroke-width="2"/>
+                <g stroke="#fff" fill="none">
+                    <path stroke-opacity=".18" d="M175 70V240M200 70V240M225 70V240M250 70V240M275 70V240M300 70V240M325 70V240M350 70V240M150 104H380M150 138H380M150 172H380M150 206H380"/>
+                    <path id="posts" stroke-width="6" stroke-linejoin="round" d="M150 242V70H380V242"/>
+                </g>
+                <g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none">
+                    <circle cx="62" cy="158" r="12" fill="#fff" stroke="none"/>
+                    <path d="M62 176L58 207L46 241M62 180L40 196M62 180L86 190"/>
+                    <path id="leg" d="M58 207L72 224L76 240"/>
+                </g>
+                <g id="keeper" stroke="#ffb547" stroke-width="7" stroke-linecap="round" fill="none">
+                    <circle cx="0" cy="-70" r="11" fill="#ffb547" stroke="none"/>
+                    <path d="M0 -55V-25L-13 0M0 -25L13 0M0 -50L-20 -68M0 -50L20 -68"/>
+                </g>
+                <text id="goal" x="265" y="48" text-anchor="middle" fill="#b9f46c" font-size="30" font-weight="900" opacity="0">GOAL!</text>
+            </g>
+            <g id="ball"><circle r="11" fill="#fff"/><path d="M0 -5L5 -1L3 5H-3L-5 -1Z" fill="#173d32"/><path d="M0 -5V-11M5 -1L10 -4M3 5L7 9M-3 5L-7 9M-5 -1L-10 -4" stroke="#173d32"/></g>
+            <g id="burst" stroke="#b9f46c" stroke-width="4" stroke-linecap="round"></g>
+            <g id="name" opacity="0" text-anchor="middle" font-weight="900">
+                <text x="200" y="145" font-size="34" fill="#fff">Chimputu Kafiswe Jr</text>
+                <text x="200" y="174" font-size="13" letter-spacing="3" fill="#b9f46c">SOFTWARE DEVELOPER</text>
+            </g>
+        </svg>
+        <button type="button" id="skip">Skip intro</button>
+    </div>
+    <noscript><style>#intro { display: none; }</style></noscript>
+    <script>
+    (() => {
+        const box = document.getElementById('intro');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.remove(); return; }
+        const $ = id => document.getElementById(id);
+        const clamp = v => Math.min(Math.max(v, 0), 1);
+        const part = (t, a, b) => clamp((t - a) / (b - a));
+        document.documentElement.style.overflow = 'hidden';
+        for (let i = 0; i < 14; i++) $('burst').appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'line'));
+        let done = false, start;
+        const finish = () => {
+            if (done) return;
+            done = true;
+            box.style.opacity = 0;
+            document.documentElement.style.overflow = '';
+            dispatchEvent(new Event('intro-done'));
+            setTimeout(() => box.remove(), 500);
+        };
+        const draw = t => {
+            const swing = t < 500 ? 35 * part(t, 100, 500) : 35 - 110 * part(t, 500, 720) + 75 * part(t, 900, 1300);
+            $('leg').setAttribute('transform', `rotate(${swing} 58 207)`);
+            const f = part(t, 640, 1600), g = 1 - f;
+            let x = g * g * 84 + 2 * g * f * 210 + f * f * 362;
+            let y = g * g * 231 + 2 * g * f * 40 + f * f * 88;
+            let size = 1;
+            const d = 1 - Math.pow(1 - part(t, 850, 1650), 2);
+            $('keeper').setAttribute('transform', `translate(${250 + 62 * d} ${240 - 80 * d}) rotate(${62 * d} 0 -35)`);
+            $('goal').setAttribute('opacity', t > 1600 ? 1 : 0);
+            const c = part(t, 2100, 3300);
+            if (c > 0) {
+                const angle = c * Math.PI * 4;
+                const radius = 75 * Math.sin(Math.PI * c);
+                x = 362 + (200 - 362) * c + radius * Math.cos(angle);
+                y = 88 + (150 - 88) * c + radius * Math.sin(angle);
+                size = 1 + 2.2 * c;
+            }
+            $('ball').setAttribute('transform', `translate(${x} ${y}) rotate(${t * 0.7}) scale(${size})`);
+            $('ball').style.display = t < 3300 ? '' : 'none';
+            $('pitch').setAttribute('opacity', 1 - part(t, 2100, 2700));
+            const p = part(t, 3300, 3850);
+            [...$('burst').children].forEach((line, i) => {
+                const a = i / 14 * Math.PI * 2, r = 20 + 150 * p;
+                line.setAttribute('x1', 200 + r * Math.cos(a)); line.setAttribute('y1', 150 + r * Math.sin(a));
+                line.setAttribute('x2', 200 + (r + 25 * (1 - p)) * Math.cos(a)); line.setAttribute('y2', 150 + (r + 25 * (1 - p)) * Math.sin(a));
+            });
+            $('burst').style.display = p > 0 && p < 1 ? '' : 'none';
+            const n = part(t, 3400, 3900), k = 0.7 + 0.3 * n;
+            $('name').setAttribute('opacity', n);
+            $('name').setAttribute('transform', `translate(200 150) scale(${k}) translate(-200 -150)`);
+        };
+        const frame = now => {
+            start ??= now;
+            const t = now - start;
+            draw(t);
+            if (t > 5000) finish();
+            else if (!done) requestAnimationFrame(frame);
+        };
+        window.introDraw = draw;
+        draw(0);
+        requestAnimationFrame(frame);
+        $('skip').addEventListener('click', finish);
+        addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
+        setTimeout(finish, 7000);
+    })();
+    </script>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <nav class="nav wrap" aria-label="Main navigation">
@@ -272,9 +409,11 @@
                     <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Software development · Zambia</div>
                     <h1>Ideas into <em>useful</em> software.</h1>
                     <p class="hero-copy">I’m Kafiswe, a software developer building thoughtful digital products for health, sport, media and everyday life. I turn real-world needs into clear, useful experiences.</p>
+                    <p><strong>Third place, ZRA–Zamtel Innovations Challenge 2026</strong> (team project: Thandi)</p>
                     <div class="hero-actions">
                         <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
                         <a class="button button-quiet" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a class="button button-quiet" href="mailto:kafiswegchimputu@gmail.com">Email me</a>
                     </div>
                     <div class="hero-note"><span aria-hidden="true">✳</span> Open to opportunities &amp; collaborations</div>
                 </div>
@@ -286,6 +425,7 @@
                     <div class="intro-footer"><span>Curious by nature</span><strong>Building with purpose</strong></div>
                 </aside>
             </div>
+        <div class="obj obj-a" aria-hidden="true"><div class="cube"><span>React</span><span>Next.js</span><span>Python</span><span>Prisma</span><span>SQL</span><span>TS</span></div></div><div class="obj obj-b" aria-hidden="true"><div class="cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="obj obj-c" aria-hidden="true"><div class="cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="obj orbit" aria-hidden="true"><i></i><i></i><i></i></div>
         </section>
 
         <div class="ticker" aria-label="Areas of interest">
@@ -321,27 +461,27 @@
                 <div class="project-grid">
                     <article class="project-card">
                         <div class="project-art art-techboyz" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Club operations</p><p class="art-heading">One team.<br>One playbook.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · Management</span><span class="project-index">01</span></div><h3 class="project-title">TechBoyz FC</h3><p class="project-description">A football management platform built for team operations and club coordination.</p><div class="project-links"><a href="https://github.com/chimputu/TechBoyzFc" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://tech-boyz-fc.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · Management</span><span class="project-index">01</span></div><h3 class="project-title">TechBoyz FC</h3><p class="project-description">A football management platform built for team operations and club coordination.</p><ul class="stack" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Prisma</li><li>PostgreSQL</li><li>Better Auth</li><li>Framer Motion</li></ul><div class="project-links"><a href="https://github.com/chimputu/TechBoyzFc" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://tech-boyz-fc.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
                         <div class="project-art art-hemora" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Forecast · Mobilise · Help</p><p class="art-heading">The right blood,<br>at the right time.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">AI · Health systems</span><span class="project-index">02</span></div><h3 class="project-title">Hemora</h3><p class="project-description">Blood demand forecasting and donor mobilisation to support better-prepared care.</p><div class="project-links"><a href="https://github.com/chimputu/Hemora" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">AI · Health systems</span><span class="project-index">02</span></div><h3 class="project-title">Hemora</h3><p class="project-description">Blood demand forecasting and donor mobilisation to support better-prepared care.</p><ul class="stack" aria-label="Tech stack"><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Python</li><li>FastAPI</li><li>scikit-learn</li></ul><div class="project-links"><a href="https://github.com/chimputu/Hemora" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
                         <div class="project-art art-media" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Your files, in focus</p><p class="art-heading">A home for<br>your media.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Web app · Cloud storage</span><span class="project-index">03</span></div><h3 class="project-title">MediaStore</h3><p class="project-description">A responsive media library for uploading, organizing and managing images, video and audio.</p><div class="project-links"><a href="https://github.com/chimputu/mediastore" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://mediastore-nine.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Web app · Cloud storage</span><span class="project-index">03</span></div><h3 class="project-title">MediaStore</h3><p class="project-description">A responsive media library for uploading, organizing and managing images, video and audio.</p><ul class="stack" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Clerk</li><li>Supabase</li><li>Cloudinary</li></ul><div class="project-links"><a href="https://github.com/chimputu/mediastore" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://mediastore-nine.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
                         <div class="project-art art-campus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Find a place to stay</p><p class="art-heading">Make a new<br>place home.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Housing · Marketplace</span><span class="project-index">04</span></div><h3 class="project-title">CampusNest</h3><p class="project-description">An accommodation platform connecting people with places to stay across Zambia.</p><div class="project-links"><a href="https://github.com/chimputu/campusnest" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Housing · Marketplace</span><span class="project-index">04</span></div><h3 class="project-title">CampusNest</h3><p class="project-description">An accommodation platform connecting people with places to stay across Zambia.</p><ul class="stack" aria-label="Tech stack"><li>JavaScript</li><li>Bootstrap</li><li>Leaflet</li><li>Express</li><li>PostgreSQL</li><li>JWT</li><li>Zod</li><li>Playwright</li></ul><div class="project-links"><a href="https://github.com/chimputu/campusnest" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
                         <div class="project-art art-sports" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Mulungushi University</p><p class="art-heading">Game day,<br>all in one place.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · Platform</span><span class="project-index">05</span></div><h3 class="project-title">MU Sports</h3><p class="project-description">A sports platform for fixtures, facility bookings, standings and team registration.</p><div class="project-links"><a href="https://github.com/chimputu/mu-sports-frontend" target="_blank" rel="noopener noreferrer">Frontend <span aria-hidden="true">↗</span></a><a href="https://github.com/chimputu/mu-sport-backend" target="_blank" rel="noopener noreferrer">Backend <span aria-hidden="true">↗</span></a><a href="https://mu-sports-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · Platform</span><span class="project-index">05</span></div><h3 class="project-title">MU Sports</h3><p class="project-description">A sports platform for fixtures, facility bookings, standings and team registration.</p><ul class="stack" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>JWT</li><li>Zod</li></ul><div class="project-links"><a href="https://github.com/chimputu/mu-sports-frontend" target="_blank" rel="noopener noreferrer">Frontend <span aria-hidden="true">↗</span></a><a href="https://github.com/chimputu/mu-sport-backend" target="_blank" rel="noopener noreferrer">Backend <span aria-hidden="true">↗</span></a><a href="https://mu-sports-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
                         <div class="project-art art-aplus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Learn · Connect · Grow</p><p class="art-heading">A stronger<br>start together.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Education · Community</span><span class="project-index">06</span></div><h3 class="project-title">Aplus Mentality</h3><p class="project-description">An educational platform for first-year students at Mulungushi University.</p><div class="project-links"><a href="https://github.com/chimputu/AplusMentality" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://aplus-mentality.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Education · Community</span><span class="project-index">06</span></div><h3 class="project-title">Aplus Mentality</h3><p class="project-description">An educational platform for first-year students at Mulungushi University.</p><ul class="stack" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Prisma</li><li>PostgreSQL</li><li>Clerk</li><li>Vitest</li><li>Playwright</li></ul><div class="project-links"><a href="https://github.com/chimputu/AplusMentality" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://aplus-mentality.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                 </div>
             </div>
@@ -351,52 +491,7 @@
             <div class="wrap">
                 <div class="section-heading">
                     <div><span class="section-kicker">03 / Professional development</span><h2 class="section-title">Certifications, Hackathons &amp; Competitions</h2></div>
-                    <p class="section-intro">Credentials and practical work across cybersecurity, data, AI and innovation. No dates or verification details are shown until the official records are available.</p>
-                </div>
-
-                <div class="achievement-group" id="certifications">
-                    <div class="group-heading">
-                        <h3>Certifications</h3>
-                        <p class="group-note">Provider and certificate titles are listed as provided. Certificate images and official verification links can be added when available.</p>
-                    </div>
-                    <div class="credential-grid">
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Cisco</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Introduction to Cybersecurity</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Google</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Foundations of Cybersecurity</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Google</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Cybersecurity Professional Certificate</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Cisco</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Data Analysis Essentials</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Generative AI</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Responsible AI</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">AI Search</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Absa ReadyForWork</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Introduction to Data Science and AI</h4>
-                        </article>
-                        <article class="credential-card">
-                            <div class="credential-provider"><span>Anthropic</span><span class="credential-mark" aria-hidden="true">✳</span></div>
-                            <h4 class="credential-title">Claude 101</h4>
-                        </article>
-                    </div>
+                    <p class="section-intro">Credentials and practical work across cybersecurity, data, AI and innovation.</p>
                 </div>
 
                 <div class="achievement-group" id="competitions">
@@ -422,7 +517,6 @@
                                 </div>
                             </div>
                         </article>
-
                         <article class="competition-card competition-card--project">
                             <div>
                                 <div class="competition-topline">
@@ -438,7 +532,23 @@
                             </div>
                         </article>
                     </div>
-                    <p class="evidence-note"><span aria-hidden="true">↗</span> Official photos, badges and result links can be added as they become available.</p>
+                </div>
+
+                <div class="achievement-group" id="certifications">
+                    <div class="group-heading">
+                        <h3>Certifications</h3>
+                    </div>
+                    <div class="credential-grid">
+                        <article class="credential-card"><div class="credential-provider"><span>Cisco</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Introduction to Cybersecurity</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Google</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Foundations of Cybersecurity</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Google</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Cybersecurity Professional Certificate</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Cisco</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Data Analysis Essentials</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Generative AI</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Responsible AI</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Microsoft</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">AI Search</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Absa ReadyForWork</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Introduction to Data Science and AI</h4></article>
+                        <article class="credential-card"><div class="credential-provider"><span>Anthropic</span><span class="credential-mark" aria-hidden="true">✳</span></div><h4 class="credential-title">Claude 101</h4></article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -448,6 +558,8 @@
                 <div class="contact-panel">
                     <div><span class="section-kicker">04 / Get in touch</span><h2>Have a good problem to solve?</h2><p>I’m open to professional opportunities, mentorship and thoughtful collaborations. Let’s connect.</p></div>
                     <a class="button" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="button" href="mailto:kafiswegchimputu@gmail.com">kafiswegchimputu@gmail.com</a>
+                    <a class="button" href="https://www.linkedin.com/in/kafiswe-chimputu-16836a262/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </div>
             </div>
         </section>
@@ -474,6 +586,47 @@
                 primaryNav.classList.remove("is-open");
             }
         });
+    </script>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+    <script>
+    (() => {
+        if (!window.Motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const { animate, inView, scroll, stagger } = window.Motion;
+        const ease = [0.22, 1, 0.36, 1];
+        const clear = els => els.forEach(el => { el.style.opacity = ''; el.style.transform = ''; el.style.transition = ''; });
+        const hide = els => els.forEach(el => { el.style.transition = 'none'; el.style.opacity = 0; });
+        const show = (els, delay = 0) => animate(els, { opacity: [0, 1], y: [28, 0] }, { duration: 0.7, ease, delay }).then(() => requestAnimationFrame(() => clear(els)));
+
+        const hero = [...document.querySelectorAll('.hero-grid > div > *, .intro-card')];
+        hide(hero);
+        const enter = () => show(hero, stagger(0.09));
+        if (document.getElementById('intro')) addEventListener('intro-done', enter, { once: true });
+        else enter();
+
+        document.querySelectorAll('.section-heading, .about-grid, .project-card, .competition-card, .credential-card, .contact-panel').forEach(el => {
+            hide([el]);
+            inView(el, () => { show([el]); }, { amount: 0.15 });
+        });
+        scroll(animate('.scroll-progress', { scaleX: [0, 1] }, { ease: 'linear' }));
+    })();
+    </script>
+    <script>
+    document.querySelectorAll('.intro-card, .project-card, .competition-card, .credential-card').forEach(card => {
+        card.classList.add('tilt');
+        const set = (x, y) => {
+            const max = card.matches('.intro-card') ? 16 : 8;
+            card.style.setProperty('--ry', `${x * max}deg`);
+            card.style.setProperty('--rx', `${-y * max}deg`);
+            card.style.setProperty('--mx', `${x * 18}px`);
+            card.style.setProperty('--my', `${y * 18}px`);
+        };
+        card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+        });
+        card.addEventListener('pointerleave', () => set(0, 0));
+    });
     </script>
 </body>
 </html>
