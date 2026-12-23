@@ -1,318 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Kafiswe Chimputu Jr — Professional Portfolio</title>
-
-    <!-- Use modern, highly-readable fonts: Inter for UI and JetBrains Mono for code/mono text -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ec">
+    <meta name="description" content="Portfolio of Kafiswe Chimputu Jr, a Computer Science student building useful digital products in Zambia.">
+    <meta property="og:title" content="Kafiswe Chimputu Jr — Software Developer">
+    <meta property="og:description" content="Selected software projects, experience and ways to get in touch.">
+    <meta property="og:type" content="website">
+    <title>Kafiswe Chimputu Jr — Software Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* ===== Theme: neutral professional ===== */
-        :root{
-            --bg:#f7f8fb;
-            --card:#ffffff;
-            --muted:#6b7280;
-            --text:#0f172a;
-            --accent:#0ea5e9; /* cyan-500 */
-            --accent-600:#0284c7;
-            --glass: rgba(255,255,255,0.6);
-            --radius:12px;
-            --mono: 'JetBrains Mono', monospace;
-            --ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        :root {
+            color-scheme: light;
+            --paper: #f5f3ec;
+            --ink: #19241f;
+            --muted: #68736d;
+            --line: #dcded5;
+            --green: #b9f36b;
+            --forest: #173d32;
+            --white: #fffefa;
+            --font: "Manrope", "Avenir Next", Avenir, sans-serif;
+            --mono: "DM Mono", monospace;
         }
 
-        /* Reset & layout */
-        *,*::before,*::after{box-sizing:border-box}
-        html{font-family:var(--ui);line-height:1.45;-webkit-font-smoothing:antialiased}
-        body{margin:0;background:var(--bg);color:var(--text);}
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+        a { color: inherit; }
+        button { font: inherit; }
+        .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+        .skip-link { position: absolute; z-index: 10; top: 12px; left: 12px; padding: 12px 16px; transform: translateY(-160%); border-radius: 8px; background: var(--green); color: var(--ink); }
+        .skip-link:focus { transform: translateY(0); }
 
-        a{color:inherit}
-        img{max-width:100%;height:auto;display:block}
+        .site-header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgb(25 36 31 / 9%); background: rgb(245 243 236 / 92%); backdrop-filter: blur(16px); }
+        .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+        .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+        .brand-mark { display: grid; width: 40px; aspect-ratio: 1; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--forest); color: var(--green); font-size: 14px; font-weight: 800; letter-spacing: -.06em; }
+        .brand-name { font-size: 14px; font-weight: 800; letter-spacing: -.04em; }
+        .brand-role { margin-top: 2px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
+        .nav-links a { color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; transition: color .18s ease; }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
+        .nav-links .nav-contact { display: inline-flex; align-items: center; gap: 10px; padding: 12px 17px; border-radius: 999px; background: var(--ink); color: var(--white); }
+        .nav-contact span { color: var(--green); font-size: 16px; line-height: 0; }
+        .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 
-        /* Skip link for accessibility */
-        .skip{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
-        .skip:focus{left:8px;top:8px;width:auto;height:auto;background:#000;color:#fff;padding:8px;border-radius:6px}
+        .hero { position: relative; overflow: hidden; padding: 96px 0 92px; }
+        .hero::before { position: absolute; top: 44px; right: max(-120px, calc((100vw - 1400px) / 2)); width: 510px; aspect-ratio: 1; border: 1px solid rgb(23 61 50 / 9%); border-radius: 50%; content: ""; }
+        .hero::after { position: absolute; top: 116px; right: max(-45px, calc((100vw - 1250px) / 2)); width: 360px; aspect-ratio: 1; border: 1px solid rgb(23 61 50 / 9%); border-radius: 50%; content: ""; }
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; gap: 90px; }
+        .eyebrow, .section-kicker, .project-type { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; color: var(--forest); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #65a942; box-shadow: 0 0 0 4px rgb(101 169 66 / 13%); }
+        .hero h1 { max-width: 740px; margin: 0; font-size: clamp(48px, 7.2vw, 88px); font-weight: 700; line-height: .99; letter-spacing: -.075em; }
+        .hero h1 em { color: var(--forest); font-style: normal; }
+        .hero-copy { max-width: 550px; margin: 24px 0 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+        .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+        .button:hover { transform: translateY(-2px); }
+        .button-primary { background: var(--ink); color: var(--white); }
+        .button-primary span { color: var(--green); font-size: 17px; }
+        .button-quiet { border-color: var(--line); }
+        .button-quiet:hover { background: var(--white); }
+        .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 38px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; }
+        .hero-note span { color: var(--forest); }
 
-        /* Nav */
-        header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));backdrop-filter: blur(6px);border-bottom:1px solid rgba(15,23,42,0.04)}
-        .container{max-width:1100px;margin:0 auto;padding:0 20px}
-        .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-        .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-        .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-600));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:var(--mono)}
-        .brand h1{font-size:1rem;margin:0;font-weight:700;letter-spacing:-0.2px}
-        nav ul{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
-        nav a.nav-link{font-size:0.92rem;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;transition:all .12s}
-        nav a.nav-link:hover{color:var(--accent);background:rgba(14,165,233,0.06)}
-        .cta{background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+        .intro-card { position: relative; padding: 24px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 20px; background: var(--forest); color: var(--white); box-shadow: 0 24px 70px rgb(23 61 50 / 16%); transform: rotate(2deg); }
+        .intro-card::before { position: absolute; z-index: -1; inset: 12px -12px -12px 12px; border: 1px solid rgb(23 61 50 / 20%); border-radius: 20px; content: ""; }
+        .card-topline { display: flex; align-items: center; justify-content: space-between; color: rgb(255 254 250 / 60%); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+        .card-topline span:last-child { color: var(--green); }
+        .monogram { display: grid; width: 100%; aspect-ratio: 1 / .78; place-items: center; margin: 25px 0 22px; border-radius: 14px; background: var(--green); color: var(--forest); font-size: clamp(64px, 8vw, 94px); font-weight: 800; letter-spacing: -.12em; }
+        .intro-name { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.05em; }
+        .intro-meta { margin: 5px 0 0; color: rgb(255 254 250 / 65%); font-size: 12px; line-height: 1.6; }
+        .intro-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 16%); }
+        .intro-footer span { color: rgb(255 254 250 / 65%); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+        .intro-footer strong { color: var(--green); font-size: 12px; }
 
-        /* Mobile menu */
-        .menu-toggle{display:none;border:0;background:transparent;font-size:18px}
-        @media (max-width:820px){nav ul{display:none} .menu-toggle{display:block}}
+        .ticker { overflow: hidden; border-block: 1px solid var(--line); }
+        .ticker-inner { display: flex; min-height: 67px; align-items: center; justify-content: space-between; gap: 20px; }
+        .ticker-label { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+        .ticker-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+        .ticker-list span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 11px; font-weight: 700; }
 
-        /* Hero */
-        .hero{padding:80px 0 56px}
-        .hero-grid{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center}
-        .hero-eyebrow{display:inline-block;background:rgba(14,165,233,0.08);color:var(--accent);font-weight:600;padding:6px 10px;border-radius:999px;font-size:0.82rem;margin-bottom:18px}
-        .hero-title{font-size:clamp(2rem,4.5vw,3.25rem);margin:0 0 12px;line-height:1.02;font-weight:800}
-        .hero-sub{color:var(--muted);margin:0 0 20px;max-width:60ch}
-        .hero-actions{display:flex;gap:12px}
+        .section { padding: 106px 0; }
+        .section-heading { display: grid; grid-template-columns: 1fr minmax(250px, 410px); align-items: end; gap: 28px; margin-bottom: 36px; }
+        .section-kicker { display: block; margin-bottom: 14px; color: #51705c; }
+        .section-title { margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.07em; }
+        .section-intro { margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+        .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 72px; }
+        .about-copy { max-width: 600px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+        .about-copy strong { color: var(--ink); }
+        .detail-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+        .detail-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+        .detail-list span:first-child { color: var(--muted); }
+        .detail-list span:last-child { text-align: right; font-weight: 700; }
 
-        /* Card */
-        .card{background:var(--card);border-radius:var(--radius);padding:22px;border:1px solid rgba(15,23,42,0.04);box-shadow:0 6px 20px rgba(11,22,36,0.04)}
-        .avatar{width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-600));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-family:var(--mono);font-size:22px}
-        .meta{margin-top:12px}
-        .name{font-weight:700;font-size:1.05rem}
-        .role{color:var(--accent);font-family:var(--mono);font-size:0.78rem;margin-top:6px}
+        .projects-section { padding: 96px 0 110px; background: #e9eee5; }
+        .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .project-card { overflow: hidden; border: 1px solid rgb(25 36 31 / 9%); border-radius: 18px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease; }
+        .project-card:hover { transform: translateY(-4px); box-shadow: 0 18px 45px rgb(25 36 31 / 9%); }
+        .project-art { position: relative; display: flex; min-height: 205px; align-items: center; justify-content: center; overflow: hidden; padding: 24px; }
+        .project-art::before, .project-art::after { position: absolute; border: 1px solid currentColor; border-radius: 50%; content: ""; opacity: .12; }
+        .project-art::before { width: 260px; aspect-ratio: 1; }
+        .project-art::after { width: 190px; aspect-ratio: 1; }
+        .art-aplus { background: #d8eeac; color: #244722; }
+        .art-campus { background: #efdfca; color: #583b29; }
+        .art-sports { background: #dae7ec; color: #203e55; }
+        .art-hemora { background: #f1d9d6; color: #653632; }
+        .art-window { position: relative; z-index: 1; width: min(290px, 100%); padding: 15px; border: 1px solid rgb(25 36 31 / 13%); border-radius: 12px; background: rgb(255 254 250 / 82%); box-shadow: 0 12px 30px rgb(25 36 31 / 9%); transform: rotate(-2deg); }
+        .art-window-top { display: flex; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid rgb(25 36 31 / 10%); }
+        .art-window-top i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .35; }
+        .art-label { margin: 12px 0 7px; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+        .art-heading { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.1; letter-spacing: -.06em; }
+        .art-lines { display: flex; gap: 5px; margin-top: 13px; }
+        .art-lines i { height: 5px; border-radius: 4px; background: currentColor; opacity: .18; }
+        .art-lines i:nth-child(1) { width: 42%; }
+        .art-lines i:nth-child(2) { width: 25%; }
+        .art-lines i:nth-child(3) { width: 12%; }
+        .project-info { padding: 21px 23px 23px; }
+        .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .project-type { font-size: 9px; }
+        .project-index { color: #929b91; font-family: var(--mono); font-size: 10px; }
+        .project-title { margin: 12px 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -.055em; }
+        .project-description { min-height: 48px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+        .project-links { display: flex; gap: 19px; margin-top: 18px; }
+        .project-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--forest); font-size: 11px; font-weight: 800; text-decoration: none; }
+        .project-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .project-links span { font-size: 15px; }
 
-        /* Sections */
-        section{padding:64px 0}
-        .section-head{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
-        .label{font-family:var(--mono);font-size:0.72rem;color:var(--accent);letter-spacing:0.12em}
-        .title{font-size:1.6rem;font-weight:800;margin:0;color:var(--text)}
-        .desc{color:var(--muted);max-width:68ch}
+        .contact-section { padding: 0 0 100px; background: #e9eee5; }
+        .contact-panel { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 30px; overflow: hidden; padding: 54px; border-radius: 22px; background: var(--forest); color: var(--white); }
+        .contact-panel::after { position: absolute; top: -150px; right: 220px; width: 400px; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; content: ""; box-shadow: 0 0 0 50px rgb(255 255 255 / 3%), 0 0 0 100px rgb(255 255 255 / 3%); }
+        .contact-panel > * { position: relative; z-index: 1; }
+        .contact-panel .section-kicker { color: var(--green); }
+        .contact-panel h2 { max-width: 550px; margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1; letter-spacing: -.07em; }
+        .contact-panel p { max-width: 420px; margin: 16px 0 0; color: rgb(255 254 250 / 66%); font-size: 13px; line-height: 1.8; }
+        .contact-panel .button { flex: 0 0 auto; border-color: var(--green); background: var(--green); color: var(--forest); }
 
-        /* Grid utilities */
-        .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-        .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+        .site-footer { padding: 23px 0; background: var(--paper); }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .footer-copy, .footer-location { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
+        .footer-copy strong { color: var(--ink); font-family: var(--font); font-size: 11px; letter-spacing: 0; text-transform: none; }
+        :focus-visible { outline: 3px solid #6b9c43; outline-offset: 4px; }
 
-        /* Cards small */
-        .skill-pill{display:inline-block;padding:6px 10px;background:rgba(14,165,233,0.06);color:var(--accent);font-family:var(--mono);border-radius:999px;font-size:0.78rem}
-
-        /* Projects */
-        .project-title{font-weight:700;margin-bottom:6px}
-        .project-desc{color:var(--muted);font-size:0.95rem}
-        .project-actions{display:flex;gap:12px;margin-top:14px}
-        .project-link{color:var(--accent-600);font-size:0.88rem;font-weight:700;text-decoration:none}
-        .project-link:hover{text-decoration:underline}
-
-        /* Footer */
-        footer{padding:28px 0;border-top:1px solid rgba(15,23,42,0.04);background:transparent}
-        .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
-        .small{font-size:0.85rem;color:var(--muted)}
-
-        /* Responsive adjustments */
-        @media (max-width:980px){.hero-grid{grid-template-columns:1fr 320px}}
-        @media (max-width:720px){.hero-grid{grid-template-columns:1fr;gap:22px}.container{padding:0 16px}}
-        @media (max-width:420px){.logo{width:40px;height:40px}}
-
-        /* Minor performance & accessibility */
-        .reduced-motion{transition:none !important}
+        @media (max-width: 800px) {
+            .hero { padding: 70px 0 74px; }
+            .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 42px; }
+            .intro-card { padding: 18px; }
+            .section { padding: 80px 0; }
+            .about-grid { gap: 40px; }
+            .contact-panel { padding: 40px; }
+        }
+        @media (max-width: 640px) {
+            .wrap { width: min(100% - 36px, 500px); }
+            .nav { min-height: 68px; }
+            .menu-toggle { display: grid; place-items: center; }
+            .nav-links { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
+            .nav-links.is-open { display: flex; flex-direction: column; }
+            .nav-links a { display: block; padding: 13px 5px; }
+            .nav-links .nav-contact { display: inline-flex; width: fit-content; margin-top: 6px; padding: 12px 17px; }
+            .hero { padding: 58px 0 58px; }
+            .hero::before { top: auto; right: -235px; bottom: 45px; width: 400px; }
+            .hero::after { top: auto; right: -172px; bottom: 108px; width: 275px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+            .hero h1 { font-size: clamp(49px, 14vw, 72px); }
+            .hero-copy { font-size: 14px; }
+            .intro-card { width: min(100%, 320px); justify-self: center; transform: rotate(1deg); }
+            .monogram { aspect-ratio: 1 / .58; font-size: 76px; }
+            .ticker-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; }
+            .ticker-list { justify-content: flex-start; }
+            .section { padding: 72px 0; }
+            .section-heading { grid-template-columns: 1fr; gap: 13px; margin-bottom: 25px; }
+            .section-title { font-size: 40px; }
+            .about-grid { grid-template-columns: 1fr; gap: 28px; }
+            .about-copy { font-size: 14px; }
+            .projects-section { padding: 72px 0; }
+            .project-grid { grid-template-columns: 1fr; gap: 14px; }
+            .project-art { min-height: 185px; }
+            .contact-section { padding-bottom: 72px; }
+            .contact-panel { align-items: flex-start; flex-direction: column; padding: 31px 25px; }
+            .contact-panel::after { top: -120px; right: -120px; }
+            .contact-panel h2 { font-size: 43px; }
+            .footer-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body>
-
-<a class="skip" href="#main">Skip to content</a>
-<header>
-    <div class="container nav">
-        <a class="brand" href="#hero" aria-label="Home">
-            <div class="logo">KC</div>
-            <div>
-                <h1 style="margin:0;font-size:14px">Kafiswe Chimputu Jr</h1>
-                <div style="font-size:12px;color:var(--muted);margin-top:2px">Computer Science • Zambia</div>
-            </div>
-        </a>
-
-        <nav aria-label="Primary navigation">
-            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰</button>
-            <ul id="primaryNav" role="menubar">
-                <li role="none"><a role="menuitem" class="nav-link" href="#about">About</a></li>
-                <li role="none"><a role="menuitem" class="nav-link" href="#specialisations">Skills</a></li>
-                <li role="none"><a role="menuitem" class="nav-link" href="#projects">Projects</a></li>
-                <li role="none"><a role="menuitem" class="nav-link" href="#contact">Contact</a></li>
-                <li role="none"><a class="cta" href="#contact">Hire / Intern</a></li>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a class="brand" href="#top" aria-label="Kafiswe Chimputu Jr, home">
+                <span class="brand-mark" aria-hidden="true">KC</span>
+                <span>
+                    <span class="brand-name">Kafiswe Chimputu Jr</span>
+                    <span class="brand-role">Software developer</span>
+                </span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+            <ul class="nav-links" id="primaryNav">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></li>
             </ul>
         </nav>
-    </div>
-</header>
+    </header>
 
-<main id="main">
-    <section id="hero" class="hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="hero-eyebrow">Open to opportunities</span>
-                <h2 class="hero-title">Professional, secure engineering — delivered with discipline.</h2>
-                <p class="hero-sub">I build secure and maintainable systems: from backend services and network tooling to polished frontends. I emphasise clean architecture, testability and operational maturity.</p>
-
-                <div class="hero-actions">
-                    <a class="cta" href="#projects">View Projects</a>
-                    <a class="nav-link" href="#contact">Contact</a>
-                </div>
-
-                <!-- Instructor-style critique in source: harsh but constructive. Visible only in source -> not shown on page -->
-                <!-- REVIEW NOTES (instructor):
-                     - Typography: Good start but headings were oversized and inconsistent. Switched to Inter for legibility and JetBrains Mono where mono is needed.
-                     - Colour & contrast: Increased contrast for body text and used a reserved accent for actions.
-                     - Spacing & rhythm: Standardised padding and max-widths for readable measure.
-                     - Accessibility: Added skip link, semantic nav, roles and improved keyboard menu affordance.
-                     - Responsiveness: Simplified grid & made mobile-first safe sizes.
-                     - Next tasks (student): replace placeholder project links with real repos, add meta description & Open Graph images, add automated tests and linting, optimise images.
-                 -->
-            </div>
-
-            <aside class="card" aria-label="Profile card">
-                <div style="display:flex;gap:16px;align-items:center">
-                    <div class="avatar">KC</div>
-                    <div class="meta">
-                        <div class="name">Kafiswe Chimputu Jr</div>
-                        <div class="role">BSc Computer Science — Mulungushi University</div>
-                    </div>
-                </div>
-
-                <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-                    <span class="skill-pill">Python</span>
-                    <span class="skill-pill">JavaScript</span>
-                    <span class="skill-pill">Cybersecurity</span>
-                    <span class="skill-pill">ML</span>
-                </div>
-
-                <div style="margin-top:16px;font-size:0.92rem;color:var(--muted)">
-                    <strong style="color:var(--text);display:block;margin-bottom:6px">Quick facts</strong>
-                    4+ languages • 10+ projects • Active in CTFs & local tech events
-                </div>
-            </aside>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <div class="section-head">
-                <div class="label">About</div>
-                <h3 class="title">Who is Kafiswe?</h3>
-                <p class="desc">A disciplined student-engineer focused on secure systems, reliable infrastructure and clear interfaces. I prioritise correctness, testability and operational readiness.</p>
-            </div>
-
-            <div class="grid-2">
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="wrap hero-grid">
                 <div>
-                    <p style="color:var(--muted)">I am a Computer Science undergraduate at Mulungushi University. My work spans cybersecurity tooling, backend services, and production-ready frontends. I approach problems with a security-first mindset and an emphasis on maintainable code.</p>
-                    <ul style="margin-top:14px;color:var(--muted)">
-                        <li><strong>Education:</strong> BSc Computer Science — Mulungushi University</li>
-                        <li><strong>Location:</strong> Zambia, Africa</li>
-                        <li><strong>Status:</strong> Open to internships & collaborations</li>
+                    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Computer Science · Zambia</div>
+                    <h1>Ideas into <em>useful</em> software.</h1>
+                    <p class="hero-copy">I’m Kafiswe, a Computer Science student at Mulungushi University. I build thoughtful digital products for learning, campus life and the communities around me.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+                        <a class="button button-quiet" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="hero-note"><span aria-hidden="true">✳</span> Open to internships &amp; collaborations</div>
+                </div>
+                <aside class="intro-card" aria-label="About Kafiswe">
+                    <div class="card-topline"><span>Independent mind</span><span>Est. Zambia</span></div>
+                    <div class="monogram" aria-hidden="true">KC.</div>
+                    <p class="intro-name">Kafiswe Chimputu Jr</p>
+                    <p class="intro-meta">Student developer · Mulungushi University</p>
+                    <div class="intro-footer"><span>Curious by nature</span><strong>Building with purpose</strong></div>
+                </aside>
+            </div>
+        </section>
+
+        <div class="ticker" aria-label="Areas of interest">
+            <div class="wrap ticker-inner">
+                <span class="ticker-label">Things I work with</span>
+                <div class="ticker-list"><span>Web apps</span><span>Backend &amp; APIs</span><span>Education tech</span><span>Community products</span></div>
+            </div>
+        </div>
+
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-heading">
+                    <div><span class="section-kicker">01 / A little about me</span><h2 class="section-title">A practical builder<br>with a curious mind.</h2></div>
+                    <p class="section-intro">I care about technology that solves real problems. My work brings together software engineering, a love of learning and the needs I see in my community.</p>
+                </div>
+                <div class="about-grid">
+                    <p class="about-copy">I’m currently studying <strong>Computer Science at Mulungushi University</strong>. From student accommodation to sports and learning platforms, I enjoy turning everyday challenges into clear, useful software. I value simple experiences, reliable systems and learning by building.</p>
+                    <ul class="detail-list">
+                        <li><span>Based in</span><span>Zambia, Africa</span></li>
+                        <li><span>Currently</span><span>BSc Computer Science</span></li>
+                        <li><span>Interested in</span><span>Internships &amp; collaboration</span></li>
                     </ul>
                 </div>
+            </div>
+        </section>
 
-                <div>
-                    <h4 style="margin:0 0 12px">Languages & tools</h4>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap">
-                        <div class="card" style="padding:12px">Python — Advanced</div>
-                        <div class="card" style="padding:12px">JavaScript — Advanced</div>
-                        <div class="card" style="padding:12px">Java / Kotlin — Intermediate</div>
-                    </div>
+        <section class="projects-section" id="projects">
+            <div class="wrap">
+                <div class="section-heading">
+                    <div><span class="section-kicker">02 / Selected work</span><h2 class="section-title">Made to be useful.</h2></div>
+                    <p class="section-intro">A few projects I’ve been working on. Explore the source code and see what each idea is about.</p>
+                </div>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-art art-aplus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Your first year, made easier</p><p class="art-heading">Find your<br>next step.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Education · Student life</span><span class="project-index">01</span></div><h3 class="project-title">Aplus Mentality</h3><p class="project-description">An educational platform supporting first-year students at Mulungushi University.</p><div class="project-links"><a href="https://github.com/chimputu/AplusMentality" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://aplus-mentality.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-campus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">A place to call home</p><p class="art-heading">Find a stay<br>near campus.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Housing · Student life</span><span class="project-index">02</span></div><h3 class="project-title">CampusNest</h3><p class="project-description">An accommodation system connecting students with places to stay across Zambia.</p><div class="project-links"><a href="https://github.com/chimputu/campusnest" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-sports" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Mulungushi University</p><p class="art-heading">Game day,<br>all in one place.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · University</span><span class="project-index">03</span></div><h3 class="project-title">MU Sports</h3><p class="project-description">A university sports platform for fixtures, facility bookings, standings and team registration.</p><div class="project-links"><a href="https://github.com/chimputu/mu-sports-frontend" target="_blank" rel="noopener noreferrer">Frontend <span aria-hidden="true">↗</span></a><a href="https://github.com/chimputu/mu-sport-backend" target="_blank" rel="noopener noreferrer">Backend <span aria-hidden="true">↗</span></a><a href="https://mu-sports-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-hemora" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Better prepared, together</p><p class="art-heading">Bring donors<br>closer to need.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">AI · Health</span><span class="project-index">04</span></div><h3 class="project-title">Hemora</h3><p class="project-description">An AI-based blood forecasting and donor mobilisation project.</p><div class="project-links"><a href="https://github.com/chimputu/Hemora" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="specialisations">
-        <div class="container">
-            <div class="section-head">
-                <div class="label">Expertise</div>
-                <h3 class="title">Key specialisations</h3>
-                <p class="desc">Focused, practical skills that you can rely on in production systems.</p>
-            </div>
-
-            <div class="grid-3">
-                <div class="card">
-                    <strong>Cybersecurity</strong>
-                    <p class="project-desc">Penetration testing, vulnerability assessment, CTFs and secure-by-default engineering.</p>
-                </div>
-                <div class="card">
-                    <strong>Web & API engineering</strong>
-                    <p class="project-desc">Backend services, REST APIs, and resilient architectures with observability in mind.</p>
-                </div>
-                <div class="card">
-                    <strong>Mobile & edge</strong>
-                    <p class="project-desc">Android applications with attention to offline behaviour and performance.</p>
+        <section class="contact-section" id="contact">
+            <div class="wrap">
+                <div class="contact-panel">
+                    <div><span class="section-kicker">03 / Get in touch</span><h2>Have a good problem to solve?</h2><p>I’m open to internship opportunities, mentorship and thoughtful collaborations. Let’s connect.</p></div>
+                    <a class="button" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <section id="projects">
-        <div class="container">
-            <div class="section-head">
-                <div class="label">Portfolio</div>
-                <h3 class="title">Featured projects</h3>
-                <p class="desc">Selected work with source code and live demos where available.</p>
-            </div>
+    <footer class="site-footer">
+        <div class="wrap footer-inner"><span class="footer-copy"><strong>Kafiswe Chimputu Jr</strong> · Portfolio</span><span class="footer-location">Designed &amp; built in Zambia</span></div>
+    </footer>
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const primaryNav = document.getElementById("primaryNav");
 
-            <div class="grid-3">
-                <div class="card">
-                    <div class="project-title">Aplus Mentality</div>
-                    <p class="project-desc">An educational platform designed to help first-year students at Mulungushi University.</p>
-                    <div class="project-actions">
-                        <a class="project-link" href="https://github.com/chimputu/AplusMentality" target="_blank" rel="noopener noreferrer">Repository</a>
-                        <a class="project-link" href="https://aplus-mentality.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="project-title">CampusNest</div>
-                    <p class="project-desc">An accommodation platform for students across Zambia.</p>
-                    <div class="project-actions">
-                        <a class="project-link" href="https://github.com/chimputu/campusnest" target="_blank" rel="noopener noreferrer">Repository</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="project-title">MU Sports Frontend</div>
-                    <p class="project-desc">The official sports platform for Mulungushi University, covering fixtures and team registration.</p>
-                    <div class="project-actions">
-                        <a class="project-link" href="https://github.com/chimputu/mu-sports-frontend" target="_blank" rel="noopener noreferrer">Repository</a>
-                        <a class="project-link" href="https://mu-sports-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        menuToggle.addEventListener("click", () => {
+            const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+            menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
+            primaryNav.classList.toggle("is-open", !isExpanded);
+        });
 
-    <section id="contact">
-        <div class="container">
-            <div class="section-head">
-                <div class="label">Contact</div>
-                <h3 class="title">Get in touch</h3>
-                <p class="desc">For internships, mentorship or collaborations — reach out via GitHub.</p>
-            </div>
-
-            <div class="card">
-                <p class="small">GitHub: <a href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">@chimputu</a></p>
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer>
-    <div class="container footer-inner">
-        <div style="display:flex;gap:10px;align-items:center">
-            <div class="logo">KC</div>
-            <div class="small">Kafiswe Chimputu Jr — Portfolio</div>
-        </div>
-        <div class="small">Built with discipline • Source available on GitHub</div>
-    </div>
-</footer>
-
-<script>
-    // Small interaction: toggle mobile menu
-    const menuToggle = document.getElementById('menuToggle');
-    const primaryNav = document.getElementById('primaryNav');
-    if(menuToggle){
-        menuToggle.addEventListener('click', ()=>{
-            const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-            menuToggle.setAttribute('aria-expanded', String(!expanded));
-            if(primaryNav){
-                primaryNav.style.display = expanded ? 'none' : 'flex';
-                primaryNav.style.flexDirection = 'column';
-                primaryNav.style.gap = '12px';
-                primaryNav.style.alignItems = 'flex-start';
-                primaryNav.style.padding = '12px 0';
+        primaryNav.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+                primaryNav.classList.remove("is-open");
             }
-        })
-    }
-
-    // Mark small improvements: prefer reduced-motion for users who want it
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-        document.documentElement.classList.add('reduced-motion')
-    }
-</script>
+        });
+    </script>
 </body>
 </html>
