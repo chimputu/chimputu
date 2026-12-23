@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f3ec">
-    <meta name="description" content="Portfolio of Kafiswe Chimputu Jr, a Computer Science student building useful digital products in Zambia.">
+    <meta name="description" content="Portfolio of Kafiswe Chimputu Jr, a software developer in Zambia building useful digital products.">
     <meta property="og:title" content="Kafiswe Chimputu Jr — Software Developer">
     <meta property="og:description" content="Selected software projects, experience and ways to get in touch.">
     <meta property="og:type" content="website">
@@ -99,7 +99,7 @@
         .detail-list span:last-child { text-align: right; font-weight: 700; }
 
         .projects-section { padding: 96px 0 110px; background: #e9eee5; }
-        .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
         .project-card { overflow: hidden; border: 1px solid rgb(25 36 31 / 9%); border-radius: 18px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease; }
         .project-card:hover { transform: translateY(-4px); box-shadow: 0 18px 45px rgb(25 36 31 / 9%); }
         .project-art { position: relative; display: flex; min-height: 205px; align-items: center; justify-content: center; overflow: hidden; padding: 24px; }
@@ -110,6 +110,8 @@
         .art-campus { background: #efdfca; color: #583b29; }
         .art-sports { background: #dae7ec; color: #203e55; }
         .art-hemora { background: #f1d9d6; color: #653632; }
+        .art-techboyz { background: #e9e4c8; color: #4c4726; }
+        .art-media { background: #e5dff0; color: #49396a; }
         .art-window { position: relative; z-index: 1; width: min(290px, 100%); padding: 15px; border: 1px solid rgb(25 36 31 / 13%); border-radius: 12px; background: rgb(255 254 250 / 82%); box-shadow: 0 12px 30px rgb(25 36 31 / 9%); transform: rotate(-2deg); }
         .art-window-top { display: flex; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid rgb(25 36 31 / 10%); }
         .art-window-top i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .35; }
@@ -126,7 +128,7 @@
         .project-index { color: #929b91; font-family: var(--mono); font-size: 10px; }
         .project-title { margin: 12px 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -.055em; }
         .project-description { min-height: 48px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-        .project-links { display: flex; gap: 19px; margin-top: 18px; }
+        .project-links { display: flex; flex-wrap: wrap; gap: 12px 19px; margin-top: 18px; }
         .project-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--forest); font-size: 11px; font-weight: 800; text-decoration: none; }
         .project-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
         .project-links span { font-size: 15px; }
@@ -150,6 +152,7 @@
             .hero { padding: 70px 0 74px; }
             .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 42px; }
             .intro-card { padding: 18px; }
+            .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .section { padding: 80px 0; }
             .about-grid { gap: 40px; }
             .contact-panel { padding: 40px; }
@@ -217,9 +220,9 @@
         <section class="hero" id="top">
             <div class="wrap hero-grid">
                 <div>
-                    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Computer Science · Zambia</div>
+                    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Software development · Zambia</div>
                     <h1>Ideas into <em>useful</em> software.</h1>
-                    <p class="hero-copy">I’m Kafiswe, a Computer Science student at Mulungushi University. I build thoughtful digital products for learning, campus life and the communities around me.</p>
+                    <p class="hero-copy">I’m Kafiswe, a software developer building thoughtful digital products for health, sport, media and everyday life. I turn real-world needs into clear, useful experiences.</p>
                     <div class="hero-actions">
                         <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
                         <a class="button button-quiet" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -230,7 +233,7 @@
                     <div class="card-topline"><span>Independent mind</span><span>Est. Zambia</span></div>
                     <div class="monogram" aria-hidden="true">KC.</div>
                     <p class="intro-name">Kafiswe Chimputu Jr</p>
-                    <p class="intro-meta">Student developer · Mulungushi University</p>
+                    <p class="intro-meta">Software developer · Zambia</p>
                     <div class="intro-footer"><span>Curious by nature</span><strong>Building with purpose</strong></div>
                 </aside>
             </div>
@@ -247,14 +250,14 @@
             <div class="wrap">
                 <div class="section-heading">
                     <div><span class="section-kicker">01 / A little about me</span><h2 class="section-title">A practical builder<br>with a curious mind.</h2></div>
-                    <p class="section-intro">I care about technology that solves real problems. My work brings together software engineering, a love of learning and the needs I see in my community.</p>
+                    <p class="section-intro">I care about technology that solves real problems. My work brings together software engineering, product thinking and the needs I see in my community.</p>
                 </div>
                 <div class="about-grid">
-                    <p class="about-copy">I’m currently studying <strong>Computer Science at Mulungushi University</strong>. From student accommodation to sports and learning platforms, I enjoy turning everyday challenges into clear, useful software. I value simple experiences, reliable systems and learning by building.</p>
+                    <p class="about-copy">I build digital products that make everyday services more useful and accessible. My work spans web applications, backend systems and data-driven tools. I value thoughtful design, reliable engineering and software that solves a real need.</p>
                     <ul class="detail-list">
                         <li><span>Based in</span><span>Zambia, Africa</span></li>
-                        <li><span>Currently</span><span>BSc Computer Science</span></li>
-                        <li><span>Interested in</span><span>Internships &amp; collaboration</span></li>
+                        <li><span>Focus</span><span>Web &amp; product engineering</span></li>
+                        <li><span>Open to</span><span>Opportunities &amp; collaboration</span></li>
                     </ul>
                 </div>
             </div>
@@ -264,24 +267,32 @@
             <div class="wrap">
                 <div class="section-heading">
                     <div><span class="section-kicker">02 / Selected work</span><h2 class="section-title">Made to be useful.</h2></div>
-                    <p class="section-intro">A few projects I’ve been working on. Explore the source code and see what each idea is about.</p>
+                    <p class="section-intro">Selected products and platforms across health, sport, media, education and community services.</p>
                 </div>
                 <div class="project-grid">
                     <article class="project-card">
-                        <div class="project-art art-aplus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Your first year, made easier</p><p class="art-heading">Find your<br>next step.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Education · Student life</span><span class="project-index">01</span></div><h3 class="project-title">Aplus Mentality</h3><p class="project-description">An educational platform supporting first-year students at Mulungushi University.</p><div class="project-links"><a href="https://github.com/chimputu/AplusMentality" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://aplus-mentality.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-art art-techboyz" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Club operations</p><p class="art-heading">One team.<br>One playbook.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · Management</span><span class="project-index">01</span></div><h3 class="project-title">TechBoyz FC</h3><p class="project-description">A football management platform built for team operations and club coordination.</p><div class="project-links"><a href="https://github.com/chimputu/TechBoyzFc" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://tech-boyz-fc.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
-                        <div class="project-art art-campus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">A place to call home</p><p class="art-heading">Find a stay<br>near campus.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Housing · Student life</span><span class="project-index">02</span></div><h3 class="project-title">CampusNest</h3><p class="project-description">An accommodation system connecting students with places to stay across Zambia.</p><div class="project-links"><a href="https://github.com/chimputu/campusnest" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-art art-hemora" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Forecast · Mobilise · Help</p><p class="art-heading">The right blood,<br>at the right time.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">AI · Health systems</span><span class="project-index">02</span></div><h3 class="project-title">Hemora</h3><p class="project-description">Blood demand forecasting and donor mobilisation to support better-prepared care.</p><div class="project-links"><a href="https://github.com/chimputu/Hemora" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-media" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Your files, in focus</p><p class="art-heading">A home for<br>your media.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Web app · Cloud storage</span><span class="project-index">03</span></div><h3 class="project-title">MediaStore</h3><p class="project-description">A responsive media library for uploading, organizing and managing images, video and audio.</p><div class="project-links"><a href="https://github.com/chimputu/mediastore" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://mediastore-nine.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-campus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Find a place to stay</p><p class="art-heading">Make a new<br>place home.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Housing · Marketplace</span><span class="project-index">04</span></div><h3 class="project-title">CampusNest</h3><p class="project-description">An accommodation platform connecting people with places to stay across Zambia.</p><div class="project-links"><a href="https://github.com/chimputu/campusnest" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
                         <div class="project-art art-sports" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Mulungushi University</p><p class="art-heading">Game day,<br>all in one place.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · University</span><span class="project-index">03</span></div><h3 class="project-title">MU Sports</h3><p class="project-description">A university sports platform for fixtures, facility bookings, standings and team registration.</p><div class="project-links"><a href="https://github.com/chimputu/mu-sports-frontend" target="_blank" rel="noopener noreferrer">Frontend <span aria-hidden="true">↗</span></a><a href="https://github.com/chimputu/mu-sport-backend" target="_blank" rel="noopener noreferrer">Backend <span aria-hidden="true">↗</span></a><a href="https://mu-sports-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Sports · Platform</span><span class="project-index">05</span></div><h3 class="project-title">MU Sports</h3><p class="project-description">A sports platform for fixtures, facility bookings, standings and team registration.</p><div class="project-links"><a href="https://github.com/chimputu/mu-sports-frontend" target="_blank" rel="noopener noreferrer">Frontend <span aria-hidden="true">↗</span></a><a href="https://github.com/chimputu/mu-sport-backend" target="_blank" rel="noopener noreferrer">Backend <span aria-hidden="true">↗</span></a><a href="https://mu-sports-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                     <article class="project-card">
-                        <div class="project-art art-hemora" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Better prepared, together</p><p class="art-heading">Bring donors<br>closer to need.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
-                        <div class="project-info"><div class="project-meta"><span class="project-type">AI · Health</span><span class="project-index">04</span></div><h3 class="project-title">Hemora</h3><p class="project-description">An AI-based blood forecasting and donor mobilisation project.</p><div class="project-links"><a href="https://github.com/chimputu/Hemora" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="project-art art-aplus" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><p class="art-label">Learn · Connect · Grow</p><p class="art-heading">A stronger<br>start together.</p><div class="art-lines"><i></i><i></i><i></i></div></div></div>
+                        <div class="project-info"><div class="project-meta"><span class="project-type">Education · Community</span><span class="project-index">06</span></div><h3 class="project-title">Aplus Mentality</h3><p class="project-description">An educational platform for first-year students at Mulungushi University.</p><div class="project-links"><a href="https://github.com/chimputu/AplusMentality" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a href="https://aplus-mentality.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                 </div>
             </div>
