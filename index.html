@@ -248,6 +248,7 @@
             .intro-card.tilt, .intro-card.tilt:hover { transform: perspective(900px) rotate(2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; }
             .intro-card.tilt > * { transform: translateZ(28px); }
             .intro-card.tilt .monogram { transform: translateZ(55px); }
+            .obj { transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform .25s ease-out; }
             .tilt .art-window { translate: var(--mx, 0px) var(--my, 0px); transition: translate .15s ease-out; box-shadow: 0 22px 40px rgb(25 36 31 / 18%); }
         }
         .hero { position: relative; isolation: isolate; }
@@ -445,6 +446,7 @@
                         <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
                         <a class="button button-quiet" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                         <a class="button button-quiet" href="mailto:kafiswegchimputu@gmail.com">Email me</a>
+                        <a class="button button-quiet" href="Kafiswe-Chimputu-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
                     </div>
                     <div class="hero-note"><span aria-hidden="true">✳</span> Open to opportunities &amp; collaborations</div>
                 </div>
@@ -518,10 +520,36 @@
             </div>
         </section>
 
+        <section class="section" id="data-science">
+            <div class="wrap">
+                <div class="section-heading">
+                    <div><span class="section-kicker">03 / Data science</span><h2 class="section-title">Data science projects.</h2></div>
+                    <p class="section-intro">Machine learning applied to health and satellite data.</p>
+                </div>
+                <div class="competition-grid">
+                    <article class="competition-card competition-card--project">
+                        <h4 class="competition-name">Hemora forecasting</h4><span class="competition-year">Capstone prototype</span>
+                        <h5 class="competition-project-name">Blood demand forecasting</h5>
+                        <p class="competition-project-caption">A forecasting service that helps blood banks plan ahead and mobilise donors.</p>
+                        <span class="project-focus-label">Methods and tools</span>
+                        <div class="focus-chips"><span>Python</span><span>FastAPI</span><span>scikit-learn</span><span>Random Forest</span></div>
+                        <p><a href="https://github.com/chimputu/Hemora" target="_blank" rel="noopener noreferrer">View repository ↗</a></p>
+                    </article>
+                    <article class="competition-card competition-card--project">
+                        <h4 class="competition-name">HACK4DEV hackathon</h4><span class="competition-year">Hackathon project</span>
+                        <h5 class="competition-project-name">Building-age prediction: Madrid to Amsterdam</h5>
+                        <p class="competition-project-caption">Estimating building age from Landsat time series, training on Madrid and adapting to Amsterdam with few labels.</p>
+                        <span class="project-focus-label">Methods and tools</span>
+                        <div class="focus-chips"><span>Landsat</span><span>Domain adaptation</span><span>Random Forest</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="achievements-section" id="achievements">
             <div class="wrap">
                 <div class="section-heading">
-                    <div><span class="section-kicker">03 / Professional development</span><h2 class="section-title">Certifications, Hackathons &amp; Competitions</h2></div>
+                    <div><span class="section-kicker">04 / Professional development</span><h2 class="section-title">Certifications, Hackathons &amp; Competitions</h2></div>
                     <p class="section-intro">Credentials and practical work across cybersecurity, data, AI and innovation.</p>
                 </div>
 
@@ -587,7 +615,7 @@
         <section class="contact-section" id="contact">
             <div class="wrap">
                 <div class="contact-panel">
-                    <div><span class="section-kicker">04 / Get in touch</span><h2>Have a good problem to solve?</h2><p>I’m open to professional opportunities, mentorship and thoughtful collaborations. Let’s connect.</p></div>
+                    <div><span class="section-kicker">05 / Get in touch</span><h2>Have a good problem to solve?</h2><p>I’m open to professional opportunities, mentorship and thoughtful collaborations. Let’s connect.</p></div>
                     <a class="button" href="https://github.com/chimputu" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
                     <a class="button" href="mailto:kafiswegchimputu@gmail.com">kafiswegchimputu@gmail.com</a>
                     <a class="button" href="https://www.linkedin.com/in/kafiswe-chimputu-16836a262/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -658,6 +686,22 @@
         });
         card.addEventListener('pointerleave', () => set(0, 0));
     });
+    </script>
+    <script>
+    (() => {
+        const hero = document.querySelector('.hero');
+        const objects = hero.querySelectorAll('.obj');
+        const depth = [34, 56, 46, 18];
+        const set = (x, y) => objects.forEach((el, i) => {
+            el.style.setProperty('--px', `${x * depth[i]}px`);
+            el.style.setProperty('--py', `${y * depth[i]}px`);
+        });
+        hero.addEventListener('pointermove', e => {
+            const r = hero.getBoundingClientRect();
+            set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+        });
+        hero.addEventListener('pointerleave', () => set(0, 0));
+    })();
     </script>
 </body>
 </html>
