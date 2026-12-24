@@ -80,10 +80,24 @@
         .intro-footer strong { color: var(--green); font-size: 12px; }
 
         .ticker { overflow: hidden; border-block: 1px solid var(--line); }
-        .ticker-inner { display: flex; min-height: 67px; align-items: center; justify-content: space-between; gap: 20px; }
+        .ticker-inner { display: flex; min-height: 77px; align-items: center; gap: 24px; }
         .ticker-label { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-        .ticker-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
-        .ticker-list span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 11px; font-weight: 700; }
+        .ticker-list { min-width: 0; flex: 1; overflow: hidden; perspective: 900px; }
+        .ticker-track { display: flex; width: max-content; transform-style: preserve-3d; will-change: transform; animation: ticker-right 32s linear infinite; }
+        .ticker-track.motion-controlled { animation: none; }
+        .ticker-list:hover .ticker-track, .ticker-list:focus-within .ticker-track { animation-play-state: paused; }
+        .ticker-group { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; padding-right: 9px; }
+        .ticker-group span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 11px; font-weight: 700; white-space: nowrap; transform-style: preserve-3d; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            .ticker-group span:hover { transform: perspective(500px) rotateX(12deg) rotateY(-8deg) translateZ(10px); border-color: #a6c981; box-shadow: 0 10px 20px rgb(25 36 31 / 14%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-list { overflow: visible; }
+            .ticker-track { width: 100%; flex-wrap: wrap; gap: 9px; animation: none; }
+            .ticker-group { flex-wrap: wrap; padding: 0; }
+            .ticker-group--duplicate { display: none; }
+        }
+        @keyframes ticker-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
         .section { padding: 106px 0; }
         .section-heading { display: grid; grid-template-columns: 1fr minmax(250px, 410px); align-items: end; gap: 28px; margin-bottom: 36px; }
@@ -213,8 +227,8 @@
             .hero-copy { font-size: 14px; }
             .intro-card { width: min(100%, 320px); justify-self: center; transform: rotate(1deg); }
             .monogram { aspect-ratio: 1 / .58; font-size: 76px; }
-            .ticker-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; }
-            .ticker-list { justify-content: flex-start; }
+            .ticker-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; gap: 12px; }
+            .ticker-list { width: 100%; }
             .section { padding: 72px 0; }
             .section-heading { grid-template-columns: 1fr; gap: 13px; margin-bottom: 25px; }
             .section-title { font-size: 40px; }
@@ -461,10 +475,19 @@
         <div class="obj obj-a" aria-hidden="true"><div class="cube"><span>React</span><span>Next.js</span><span>Python</span><span>Prisma</span><span>SQL</span><span>TS</span></div></div><div class="obj obj-b" aria-hidden="true"><div class="cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="obj obj-c" aria-hidden="true"><div class="cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="obj orbit" aria-hidden="true"><i></i><i></i><i></i></div>
         </section>
 
-        <div class="ticker" aria-label="Areas of interest">
+        <div class="ticker">
             <div class="wrap ticker-inner">
-                <span class="ticker-label">Things I work with</span>
-                <div class="ticker-list"><span>Web apps</span><span>Backend &amp; APIs</span><span>Education tech</span><span>Community products</span></div>
+                <span class="ticker-label">Tools I use</span>
+                <div class="ticker-list" role="group" aria-label="Tools I use">
+                    <div class="ticker-track">
+                        <div class="ticker-group">
+                            <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Prisma</span><span>Playwright</span><span>scikit-learn</span>
+                        </div>
+                        <div class="ticker-group ticker-group--duplicate" aria-hidden="true">
+                            <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Prisma</span><span>Playwright</span><span>scikit-learn</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -668,6 +691,17 @@
             inView(el, () => { show([el]); }, { amount: 0.15 });
         });
         scroll(animate('.scroll-progress', { scaleX: [0, 1] }, { ease: 'linear' }));
+
+        const toolsTrack = document.querySelector('.ticker-track');
+        if (toolsTrack) {
+            toolsTrack.classList.add('motion-controlled');
+            const toolsAnimation = animate(toolsTrack, { x: ['-50%', '0%'] }, { duration: 32, ease: 'linear', repeat: Infinity });
+            const toolsViewport = toolsTrack.parentElement;
+            toolsViewport.addEventListener('pointerenter', () => toolsAnimation.pause());
+            toolsViewport.addEventListener('pointerleave', () => toolsAnimation.play());
+            toolsViewport.addEventListener('focusin', () => toolsAnimation.pause());
+            toolsViewport.addEventListener('focusout', () => toolsAnimation.play());
+        }
     })();
     </script>
     <script>
